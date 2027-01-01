@@ -1,7 +1,7 @@
 // ヘッダのインクルード
 // 独自のヘッダ
 #include "MainWindow.h"	// CMainWindow
-#include "resource.h"	// IDM_MAINMENU
+#include "resource.h"	// IDM_MAINMENU, ID_FILE_EXIT
 
 // ウィンドウクラス登録関数RegisterClass.
 BOOL CMainWindow::RegisterClass(HINSTANCE hInstance) {
@@ -44,5 +44,19 @@ int CMainWindow::OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct) {
 
 	// 基底クラスの戻り値を返す.
 	return nRet;	// returnでnRetを返す.
+
+}
+
+// コマンドが発生した時.
+BOOL CMainWindow::OnCommand(WPARAM wParam, LPARAM lParam) {
+
+	// 「ファイル」→「終了」なら, ウィンドウを破棄する.
+	if (LOWORD(wParam) == ID_FILE_EXIT) {	// メニューID(LOWORD)がID_FILE_EXITの時.
+		Destroy();	// Destroyでウィンドウを破棄. WM_DESTROY→OnDestroy→PostQuitMessageで終了する.
+		return TRUE;	// 処理をしたのでTRUE.
+	}
+
+	// それ以外は基底クラスに任せる.
+	return CWindow::OnCommand(wParam, lParam);	// CWindow::OnCommandの戻り値をそのまま返す.
 
 }

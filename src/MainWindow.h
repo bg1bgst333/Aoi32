@@ -26,6 +26,7 @@ class CMainWindow : public CWindow {
 
 		// メンバ関数
 		virtual int OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct);	// ウィンドウの作成が開始された時.
+		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);	// コマンドが発生した時.
 
 };
 
