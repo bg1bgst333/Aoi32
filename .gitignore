@@ -51,7 +51,7 @@ msvc/Aoi32.vcproj
 msvc/Debug/
 msvc/Release/
 
-# Visual Studio 18 (msvc/vs18) local files
+# Visual Studio 18 (msvc/vs2026) local files
 .vs/
 Debug/
 Release/
