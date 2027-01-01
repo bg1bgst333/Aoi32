@@ -11,5 +11,5 @@ for %%f in ("..\src\*.h") do echo 		^<File RelativePath="..\src\%%~nxf" /^>
 type vcproj_tail.txt
 ) > Aoi32.vcproj
 echo Generated Aoi32.vcproj
-start "" Aoi32.sln
+echo Open Aoi32.sln manually.
 endlocal
