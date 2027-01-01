@@ -50,3 +50,10 @@ msvc/Aoi32.vcproj
 *.sdf
 msvc/Debug/
 msvc/Release/
+
+# Visual Studio 18 (msvc/vs18) local files
+.vs/
+Debug/
+Release/
+Backup/
+UpgradeLog.htm
