@@ -39,3 +39,14 @@
 /src/vs14/Aoi32/.vs
 /src/vs14/Aoi32/Debug/*.exe
 /src/vs14/Aoi32/Release/*.exe
+
+# VS2005 generated project (made by vs2005/gen.bat)
+vs2005/Aoi32.vcproj
+
+# Visual Studio user files and build output
+*.suo
+*.ncb
+*.user
+*.sdf
+vs2005/Debug/
+vs2005/Release/
