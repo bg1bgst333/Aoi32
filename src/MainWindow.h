@@ -5,12 +5,16 @@
 // ヘッダのインクルード
 // 独自のヘッダ
 #include "Window.h"	// CWindow
+#include "Menu.h"	// CMenu
 
 // メインウィンドウクラスCMainWindow
 class CMainWindow : public CWindow {
 
 	// publicメンバ
 	public:
+
+		// メンバ変数
+		CMenu* m_pMainMenu;	// CMenuオブジェクトポインタm_pMainMenu.
 
 		// staticメンバ関数
 		static BOOL RegisterClass(HINSTANCE hInstance);	// ウィンドウクラス登録関数RegisterClass.
@@ -19,6 +23,9 @@ class CMainWindow : public CWindow {
 		// コンストラクタ・デストラクタ
 		CMainWindow();	// コンストラクタCMainWindow()
 		virtual ~CMainWindow();	// デストラクタ~CMainWindow()
+
+		// メンバ関数
+		virtual int OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct);	// ウィンドウの作成が開始された時.
 
 };
 
