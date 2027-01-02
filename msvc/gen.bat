@@ -6,6 +6,7 @@ cd /d "%~dp0"
 (
 type vcproj_head.txt
 for %%f in ("..\src\*.cpp") do echo 		^<File RelativePath="..\src\%%~nxf" /^>
+for %%f in ("..\src\*.c") do echo 		^<File RelativePath="..\src\%%~nxf" /^>
 type vcproj_mid.txt
 for %%f in ("..\src\*.h") do echo 		^<File RelativePath="..\src\%%~nxf" /^>
 type vcproj_mid2.txt

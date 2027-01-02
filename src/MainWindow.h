@@ -6,6 +6,8 @@
 // 独自のヘッダ
 #include "Window.h"	// CWindow
 #include "Menu.h"	// CMenu
+#include "EditCore.h"	// CEditCore
+#include "TextFile.h"	// CTextFile
 
 // メインウィンドウクラスCMainWindow
 class CMainWindow : public CWindow {
@@ -15,6 +17,8 @@ class CMainWindow : public CWindow {
 
 		// メンバ変数
 		CMenu* m_pMainMenu;	// CMenuオブジェクトポインタm_pMainMenu.
+		CEditCore* m_pEdit;	// テキストを表示するエディットコントロールm_pEdit.
+		CTextFile* m_pTextFile;	// 開いたテキストファイルm_pTextFile.
 
 		// staticメンバ関数
 		static BOOL RegisterClass(HINSTANCE hInstance);	// ウィンドウクラス登録関数RegisterClass.
@@ -26,7 +30,9 @@ class CMainWindow : public CWindow {
 
 		// メンバ関数
 		virtual int OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct);	// ウィンドウの作成が開始された時.
+		virtual void OnSize(UINT nType, int cx, int cy);	// ウィンドウのサイズが変更された時.
 		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);	// コマンドが発生した時.
+		BOOL OnFileOpen();	// 「ファイル→開く」: ファイルを開いてエディットコントロールに表示.
 
 };
 
