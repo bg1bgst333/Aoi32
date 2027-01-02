@@ -5,5 +5,6 @@
 // メニューID.
 #define IDM_MAINMENU	100	// メインメニュー.
 #define ID_FILE_EXIT	101	// ファイル → 終了.
+#define ID_FILE_OPEN	102	// ファイル → 開く.
 
 #endif
