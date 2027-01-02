@@ -63,6 +63,8 @@ int CMainWindow::OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct) {
 
 	// 開いたテキストを保持するオブジェクトを作成する.
 	m_pTextFile = new CTextFile();	// CTextFileオブジェクトを作成し, m_pTextFileに格納.
+	// 文字コードは推測しない(BOM→UTF-8→Shift_JIS→EUC-JPの自前判定を使う).
+	m_pTextFile->m_bDetectEnc = FALSE;	// 推測オフ.
 
 	// 基底クラスの戻り値を返す.
 	return nRet;	// returnでnRetを返す.
