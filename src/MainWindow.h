@@ -22,6 +22,8 @@ class CMainWindow : public CWindow {
 
 		// staticメンバ関数
 		static BOOL RegisterClass(HINSTANCE hInstance);	// ウィンドウクラス登録関数RegisterClass.
+		static UINT EncodeToMenuId(CTextFile::ENCODING enc);	// 文字コードからメニューIDを取得.
+		static CTextFile::ENCODING MenuIdToEncode(UINT nID);	// メニューIDから文字コードを取得.
 
 		// publicメンバ関数
 		// コンストラクタ・デストラクタ
@@ -33,6 +35,8 @@ class CMainWindow : public CWindow {
 		virtual void OnSize(UINT nType, int cx, int cy);	// ウィンドウのサイズが変更された時.
 		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);	// コマンドが発生した時.
 		BOOL OnFileOpen();	// 「ファイル→開く」: ファイルを開いてエディットコントロールに表示.
+		void OnEncode(UINT nID);	// 「文字コード」メニュー: 文字コードを設定し, ラジオチェックを付ける.
+		void CheckEncodeMenu(UINT nID);	// 文字コードのラジオチェックを付ける.
 
 };
 

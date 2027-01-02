@@ -1,7 +1,7 @@
 // ヘッダのインクルード
 // 独自のヘッダ
 #include "MainWindow.h"	// CMainWindow
-#include "resource.h"	// IDM_MAINMENU, ID_FILE_EXIT, ID_FILE_OPEN
+#include "resource.h"	// IDM_MAINMENU, ID_FILE_EXIT, ID_FILE_OPEN, ID_ENCODE_*
 #include "FileDialog.h"	// CFileDialog
 
 // ウィンドウクラス登録関数RegisterClass.
@@ -9,6 +9,46 @@ BOOL CMainWindow::RegisterClass(HINSTANCE hInstance) {
 
 	// CWindow::RegisterClassでクラス名"Aoi32"を登録.
 	return CWindow::RegisterClass(hInstance, _T("Aoi32"));	// 登録の結果をそのまま返す.
+
+}
+
+// 文字コードからメニューIDを取得.
+UINT CMainWindow::EncodeToMenuId(CTextFile::ENCODING enc) {
+
+	switch (enc) {
+		case CTextFile::ENCODING_UTF_16LE:
+			return ID_ENCODE_UTF16LE;	// UTF-16LE.
+		case CTextFile::ENCODING_UTF_16BE:
+			return ID_ENCODE_UTF16BE;	// UTF-16BE.
+		case CTextFile::ENCODING_UTF_8:
+			return ID_ENCODE_UTF8;	// UTF-8.
+		case CTextFile::ENCODING_EUC_JP:
+			return ID_ENCODE_EUCJP;	// EUC-JP.
+		case CTextFile::ENCODING_JIS:
+			return ID_ENCODE_JIS;	// JIS.
+		default:
+			return ID_ENCODE_SHIFTJIS;	// それ以外はShift_JIS.
+	}
+
+}
+
+// メニューIDから文字コードを取得.
+CTextFile::ENCODING CMainWindow::MenuIdToEncode(UINT nID) {
+
+	switch (nID) {
+		case ID_ENCODE_UTF16LE:
+			return CTextFile::ENCODING_UTF_16LE;	// UTF-16LE.
+		case ID_ENCODE_UTF16BE:
+			return CTextFile::ENCODING_UTF_16BE;	// UTF-16BE.
+		case ID_ENCODE_UTF8:
+			return CTextFile::ENCODING_UTF_8;	// UTF-8.
+		case ID_ENCODE_EUCJP:
+			return CTextFile::ENCODING_EUC_JP;	// EUC-JP.
+		case ID_ENCODE_JIS:
+			return CTextFile::ENCODING_JIS;	// JIS.
+		default:
+			return CTextFile::ENCODING_SHIFT_JIS;	// それ以外はShift_JIS.
+	}
 
 }
 
@@ -66,6 +106,11 @@ int CMainWindow::OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct) {
 	// 文字コードは推測しない(BOM→UTF-8→Shift_JIS→EUC-JPの自前判定を使う).
 	m_pTextFile->m_bDetectEnc = FALSE;	// 推測オフ.
 
+	// 文字コードの初期値はShift_JISとし, BOMは無しとする.
+	m_pTextFile->m_Encoding = CTextFile::ENCODING_SHIFT_JIS;	// 文字コードはShift_JIS.
+	m_pTextFile->m_Bom = CTextFile::BOM_NONE;	// BOMは無し.
+	CheckEncodeMenu(ID_ENCODE_SHIFTJIS);	// 「Shift_JIS」にラジオチェックを付ける.
+
 	// 基底クラスの戻り値を返す.
 	return nRet;	// returnでnRetを返す.
 
@@ -90,6 +135,12 @@ BOOL CMainWindow::OnCommand(WPARAM wParam, LPARAM lParam) {
 	// 「ファイル」→「開く」なら, ファイルを開く.
 	if (LOWORD(wParam) == ID_FILE_OPEN) {	// メニューID(LOWORD)がID_FILE_OPENの時.
 		OnFileOpen();	// OnFileOpenでファイルを開く.
+		return TRUE;	// 処理をしたのでTRUE.
+	}
+
+	// 「文字コード」の項目なら, 文字コードを設定する.
+	if (LOWORD(wParam) >= ID_ENCODE_SHIFTJIS && LOWORD(wParam) <= ID_ENCODE_JIS) {	// 文字コードのメニューIDの範囲の時.
+		OnEncode(LOWORD(wParam));	// OnEncodeで文字コードを設定.
 		return TRUE;	// 処理をしたのでTRUE.
 	}
 
@@ -120,8 +171,31 @@ BOOL CMainWindow::OnFileOpen() {
 		return FALSE;	// 失敗したのでFALSE.
 	}
 
+	// 判定した文字コードを, メニューのラジオチェックに反映する.
+	CheckEncodeMenu(EncodeToMenuId(m_pTextFile->m_Encoding));	// 開いたファイルの文字コードにラジオチェックを付ける.
+
 	// テキストをエディットコントロールに表示する.
 	m_pEdit->SetWindowText(m_pTextFile->m_tstrText.c_str());	// SetWindowTextで表示.
 	return TRUE;	// 成功したのでTRUE.
+
+}
+
+// 「文字コード」メニュー: 文字コードを設定し, ラジオチェックを付ける.
+void CMainWindow::OnEncode(UINT nID) {
+
+	// 文字コードを設定する. BOMは無しとする（旧版と同じ）.
+	m_pTextFile->m_Encoding = MenuIdToEncode(nID);	// メニューIDに対応する文字コードをセット.
+	m_pTextFile->m_Bom = CTextFile::BOM_NONE;	// BOMは無し.
+
+	// 選んだ項目にラジオチェックを付ける.
+	CheckEncodeMenu(nID);	// ラジオチェックを付ける.
+
+}
+
+// 文字コードのラジオチェックを付ける.
+void CMainWindow::CheckEncodeMenu(UINT nID) {
+
+	CMenu* pSubMenu0 = m_pMainMenu->GetSubMenu(0);	// 「ファイル」メニューを取得.
+	pSubMenu0->CheckMenuRadioItem(ID_ENCODE_SHIFTJIS, ID_ENCODE_JIS, nID, MF_BYCOMMAND);	// 文字コードの項目の中で, nIDだけにラジオチェックを付ける.
 
 }
